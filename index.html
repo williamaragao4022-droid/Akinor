@@ -6,55 +6,121 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AKINOR AI</title>
 <style>
+* { box-sizing: border-box; }
 body {
   margin: 0;
+  padding: 20px;
   background: #101018;
   color: white;
   font-family: Arial, sans-serif;
+}
+header {
   text-align: center;
-  padding: 30px 15px;
+  padding: 25px 10px;
 }
 h1 {
-  color: #a78bfa;
+  color: #8b7cff;
   font-size: 38px;
+  letter-spacing: 5px;
 }
-p {
-  color: #bbb;
-}
+header p { color: #aaa; }
 .painel {
-  max-width: 500px;
-  margin: 30px auto;
-  padding: 20px;
+  max-width: 550px;
+  margin: 20px auto;
+  padding: 22px;
   background: #20202c;
-  border-radius: 16px;
+  border: 1px solid #39394b;
+  border-radius: 18px;
 }
+h2 { color: #a99cff; }
 textarea {
-  width: 95%;
-  height: 100px;
+  width: 100%;
+  height: 120px;
+  padding: 14px;
+  background: #12121c;
+  color: white;
+  border: 1px solid #555;
   border-radius: 10px;
-  padding: 10px;
-  box-sizing: border-box;
+  font-size: 16px;
 }
 button {
-  margin-top: 15px;
-  padding: 14px 25px;
-  border: 0;
-  border-radius: 10px;
-  background: #8b5cf6;
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  background: #7865ed;
   color: white;
+  border: none;
+  border-radius: 10px;
   font-size: 16px;
+}
+button:active { opacity: .8; }
+input { margin-top: 15px; }
+#preview {
+  max-width: 100%;
+  margin-top: 15px;
+  border-radius: 12px;
+  display: none;
+}
+footer {
+  text-align: center;
+  color: #777;
+  margin-top: 30px;
 }
 </style>
 </head>
 <body>
+
+<header>
 <h1>AKINOR</h1>
-<p>Inteligência artificial para criação e edição de imagens.</p>
+<p>Sua inteligência artificial criativa</p>
+</header>
+
 <div class="painel">
 <h2>Estúdio de criação</h2>
-<textarea placeholder="Descreva a imagem que deseja criar..."></textarea>
-<br>
-<button>Iniciar criação</button>
-<p>AKINOR AI — Versão 0.1</p>
+<p>Descreva a imagem que deseja criar:</p>
+
+<textarea id="prompt"
+placeholder="Descreva sua ideia aqui..."></textarea>
+
+<h2>Imagem de referência</h2>
+<input type="file" id="arquivo" accept="image/*">
+
+<img id="preview" alt="Imagem selecionada">
+
+<button onclick="visualizar()">
+Visualizar projeto
+</button>
+
+<p id="status"></p>
 </div>
+
+<footer>
+AKINOR AI - Versão 0.2
+</footer>
+
+<script>
+function visualizar() {
+ const prompt = document.getElementById("prompt").value;
+ const status = document.getElementById("status");
+
+ if (!prompt.trim()) {
+   status.textContent = "Descreva sua imagem primeiro.";
+   return;
+ }
+
+ status.textContent =
+ "Projeto registrado! Motor de geração será conectado na próxima etapa.";
+}
+
+document.getElementById("arquivo").onchange = function() {
+ const file = this.files[0];
+ if (!file) return;
+
+ const preview = document.getElementById("preview");
+ preview.src = URL.createObjectURL(file);
+ preview.style.display = "block";
+};
+</script>
+
 </body>
 </html>
